@@ -1,12 +1,14 @@
 # NDN agent authentication review
 
-Can two agents verify a live request and its answer while rotating their signing keys and keeping each NDN packet under 8,800 bytes? This Rust experiment uses three exchanges, pinned ML-DSA-87 roots and ordinary Ed25519-signed NDN Data. A separate envelope test covers ML-KEM-1024 and AES-256-GCM.
+This Rust fixture shows how two agents authenticate a request and its reply while rotating their signing keys. Three NDN exchanges keep each packet within 8,800 bytes. The agents check both ML-DSA-87 proofs and Ed25519 Data signatures. A separate envelope test covers ML-KEM-1024 and AES-256-GCM.
 
 **Open for independent review.** The protocol is experimental. No independent audit, FIPS validation, NSA certification or NDN project endorsement is claimed. Use disposable synthetic data.
 
+We welcome a second implementation of the [certificate, call and reply transcripts](REVIEW.md#what-is-signed). Start with one exchange. Include the commit and the exact bytes you checked, using synthetic inputs. [Report an interoperability result](https://github.com/mstits/ndn-agent-security-review/issues/new?template=interop.md) or [send a sensitive finding privately](SECURITY.md).
+
 ## Run locally
 
-Use a current stable Rust toolchain on macOS or Linux. Rust 1.95 was used for the initial Mac run. Cargo fetches public dependencies on first build. The tests need no external forwarder, credentials, model, service account or live network.
+Use a current stable Rust toolchain on macOS or Linux. The five portable tests passed on macOS and in an ARM64 Linux container on the same Mac with Rust 1.95. Three additional Mac tests passed with CryptoKit. Cargo fetches public dependencies on first build. The tests need no external forwarder, credentials, model, service account or live network.
 
 ```sh
 git clone https://github.com/mstits/ndn-agent-security-review.git
